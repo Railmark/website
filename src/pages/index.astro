@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <main class="hero min-h-screen bg-base-200">
+    <div class="hero-content text-center">
+      <div class="max-w-xl">
+        <img
+          src="/logo.jpg"
+          alt="Railmark logo"
+          width="84"
+          height="84"
+          class="mx-auto mb-6 rounded-2xl shadow-md"
+        />
+        <h1 class="text-4xl font-bold tracking-tight">Railmark</h1>
+        <p class="py-4 text-base-content/80">
+          Local-first, requirement-driven release, approval &amp; Git workbench for teams collaborating with AI coding agents.
+        </p>
+        <a
+          href="https://github.com/Railmark/Railmark"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          View Railmark on GitHub
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

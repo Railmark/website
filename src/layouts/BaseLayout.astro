@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Railmark — Requirement-driven release, approval & Git workbench',
+  description = 'Local-first release, approval & Git workbench for teams collaborating with AI coding agents.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+    <slot />
+  </body>
+</html>
