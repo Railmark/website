@@ -25,11 +25,13 @@ const { capabilities } = Astro.props;
               aria-selected={index === 0 ? 'true' : 'false'}
               tabindex={index === 0 ? 0 : -1}
               data-tab-target={`panel-${tab.id}`}
+              data-tab-index={index}
               class="rm-tab"
             >
               {tab.label}
             </button>
           ))}
+          <span class="rm-tab-indicator" data-tab-indicator aria-hidden="true"></span>
         </div>
 
         <div class="min-w-0">
@@ -69,7 +71,7 @@ const { capabilities } = Astro.props;
         </div>
       </div>
 
-      <div data-reveal class="min-w-0 lg:col-span-6">
+      <div data-reveal style="--reveal-delay: 90ms" class="min-w-0 lg:col-span-6">
         <div class="overflow-hidden rounded-2xl bg-[#F4F5F7]">
           <img
             src="/images/macro-layers.webp"
@@ -77,7 +79,8 @@ const { capabilities } = Astro.props;
             width="1152"
             height="864"
             decoding="async"
-            class="aspect-[4/3] w-full object-cover"
+            data-cap-art
+            class="rm-cap-art aspect-[4/3] w-full object-cover"
           />
         </div>
       </div>

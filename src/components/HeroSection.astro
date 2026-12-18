@@ -13,13 +13,13 @@ const { hero } = Astro.props;
     <div class="rm-grid-safe grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="relative z-10 lg:col-span-6">
         <h1 class="font-editorial text-4xl leading-[1.08] font-semibold tracking-tight text-[#111622] sm:text-5xl lg:text-[3.5rem]">
-          <span class="block">{hero.titleLine1}</span>
-          <span class="block text-[#2552F5]">{hero.titleLine2}</span>
+          <span class="rm-line-mask"><span class="rm-hero-line" style="--hero-delay: 0ms">{hero.titleLine1}</span></span>
+          <span class="rm-line-mask"><span class="rm-hero-line text-[#2552F5]" style="--hero-delay: 70ms">{hero.titleLine2}</span></span>
         </h1>
-        <p class="mt-6 max-w-lg text-base leading-relaxed text-[#111622]/75 sm:text-[17px]">
+        <p class="rm-hero-fade mt-6 max-w-lg text-base leading-relaxed text-[#111622]/75 sm:text-[17px]" style="--hero-delay: 120ms">
           {hero.subtitle}
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <div class="rm-hero-fade mt-8 flex flex-wrap items-center gap-3.5" style="--hero-delay: 180ms">
           <a
             href="#get-started"
             class="rm-pill-btn btn rounded-full border-0 bg-[#2552F5] px-6 text-sm font-medium text-white shadow-none hover:bg-[#1E44D6]"
@@ -46,23 +46,29 @@ const { hero } = Astro.props;
             height="832"
             fetchpriority="high"
             decoding="sync"
-            class="aspect-[3/2] w-full object-cover object-right"
+            class="rm-hero-art aspect-[3/2] w-full object-cover object-right"
           />
         </div>
 
         <aside
           aria-label={hero.cardEyebrow}
-          class="mt-4 rounded-xl bg-white/95 p-4 shadow-[0_14px_38px_-14px_rgba(17,22,34,0.14)] backdrop-blur-sm sm:absolute sm:right-5 sm:bottom-5 sm:mt-0 sm:w-72"
+          class="rm-hero-card mt-4 rounded-xl bg-white/95 p-4 shadow-[0_14px_38px_-14px_rgba(17,22,34,0.14)] backdrop-blur-sm sm:absolute sm:right-5 sm:bottom-5 sm:mt-0 sm:w-72"
         >
           <div class="flex items-center justify-between gap-3 border-b border-[#111622]/8 pb-2.5">
             <span class="text-xs font-medium text-[#111622]/60">{hero.cardEyebrow}</span>
             <span class="font-mono text-[11px] font-medium text-[#2552F5]">{hero.cardVersion}</span>
           </div>
           <ul class="mt-2.5 space-y-2">
-            {hero.cardItems.map((item) => (
+            {hero.cardItems.map((item, index) => (
               <li class="flex items-center justify-between gap-3 text-xs">
                 <span class="flex items-center gap-2 truncate font-mono text-[#111622]/85">
-                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2552F5]" aria-hidden="true"></span>
+                  <span
+                    class:list={[
+                      'h-1.5 w-1.5 shrink-0 rounded-full bg-[#2552F5]',
+                      index === 0 && 'rm-live-dot',
+                    ]}
+                    aria-hidden="true"
+                  ></span>
                   <span class="truncate">{item.label}</span>
                 </span>
                 <span class="shrink-0 font-medium text-[#111622]/65">{item.status}</span>

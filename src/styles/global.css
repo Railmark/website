@@ -48,6 +48,7 @@
 
 :root {
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --rm-paper: #f4f5f7;
   --rm-surface: #ffffff;
   --rm-ink: #111622;
@@ -74,8 +75,250 @@
   font-family: var(--font-serif);
 }
 
-/* Precision hairline tabs following Modern Web Guidance */
+/* Cross-document transitions (/ <-> /zh/) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .rm-navbar {
+    view-transition-name: rm-navbar;
+  }
+
+  ::view-transition-old(root) {
+    animation: rm-vt-out 180ms var(--ease-exit) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: rm-vt-in 260ms var(--ease-out-expo) both;
+  }
+
+  @keyframes rm-vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rm-vt-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Sticky navbar elevation & scroll progress hairline */
+.rm-navbar {
+  transition:
+    background-color 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo);
+}
+
+.rm-navbar[data-scrolled="true"] {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-bottom-color: rgba(17, 22, 34, 0.08);
+  box-shadow: 0 8px 26px -14px rgba(17, 22, 34, 0.14);
+}
+
+.rm-scroll-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--rm-cobalt);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes rm-scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .rm-scroll-progress {
+      animation: rm-scroll-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.rm-nav-link {
+  position: relative;
+  padding-block: 0.25rem;
+}
+
+.rm-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1.5px;
+  background: var(--rm-cobalt);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 220ms var(--ease-out-expo),
+    opacity 180ms var(--ease-out-expo);
+}
+
+.rm-nav-link:hover::after,
+.rm-nav-link:focus-visible::after,
+.rm-nav-link[aria-current="location"]::after {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.rm-nav-link[aria-current="location"] {
+  color: var(--rm-ink);
+}
+
+/* Hero 3-beat choreography (<= 660ms total) */
+.rm-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rm-line-rise {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .rm-hero-line {
+    display: block;
+    animation: rm-line-rise 440ms var(--ease-out-expo) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  @keyframes rm-fade-up {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .rm-hero-fade {
+    animation: rm-fade-up 400ms var(--ease-out-expo) both;
+    animation-delay: var(--hero-delay, 120ms);
+  }
+
+  @keyframes rm-art-settle {
+    from {
+      opacity: 0;
+      scale: 1.03;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .rm-hero-art {
+    animation: rm-art-settle 500ms var(--ease-out-expo) 150ms both;
+  }
+
+  .rm-hero-card {
+    animation: rm-fade-up 420ms var(--ease-out-expo) 220ms both;
+    transition:
+      translate 220ms var(--ease-out-expo),
+      box-shadow 220ms var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .rm-hero-card:hover {
+      translate: 0 -2px;
+      box-shadow: 0 18px 42px -14px rgba(17, 22, 34, 0.18);
+    }
+  }
+
+  @keyframes rm-dot-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.32;
+    }
+  }
+
+  .rm-live-dot {
+    animation: rm-dot-pulse 2.6s ease-in-out infinite;
+  }
+
+  /* Synchronous pre-hidden scroll reveals */
+  .rm-motion [data-reveal] {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 520ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      translate 520ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+
+  .rm-motion [data-reveal="in"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Scroll-linked artwork depth parallax */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rm-parallax-drift {
+      from {
+        transform: translate3d(0, -18px, 0) scale(1.08);
+      }
+      to {
+        transform: translate3d(0, 18px, 0) scale(1.08);
+      }
+    }
+
+    .rm-parallax-img {
+      animation: rm-parallax-drift linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+.rm-step-card::before {
+  content: "";
+  position: absolute;
+  inset: -17px 0 auto 0;
+  height: 2px;
+  background: var(--rm-cobalt);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 240ms var(--ease-out-expo),
+    opacity 180ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rm-step-card:hover::before {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* Precision hairline tabs with sliding cobalt indicator */
 .rm-tablist {
+  position: relative;
   display: flex;
   overflow-x: auto;
   gap: 1.25rem;
@@ -117,11 +360,32 @@
   color: var(--rm-cobalt);
 }
 
-.rm-tab[aria-selected="true"]::after {
+.rm-tablist:not([data-indicator-ready="true"]) .rm-tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px 0;
   border-block-end: 2px solid var(--rm-cobalt);
+}
+
+.rm-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background: var(--rm-cobalt);
+  transform-origin: left center;
+  transform: translate3d(var(--ind-x, 0px), 0, 0) scaleX(var(--ind-w, 0));
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rm-tablist[data-indicator-ready="true"] .rm-tab-indicator {
+  opacity: 1;
+}
+
+.rm-tablist[data-indicator-animated="true"] .rm-tab-indicator {
+  transition: transform 280ms var(--ease-out-expo);
 }
 
 /* Zero padding/margin/border on [role="tabpanel"] itself so hidden="until-found" leaves zero empty strip */
@@ -140,12 +404,56 @@
 .rm-tabpanel-inner {
   padding-top: 2rem;
   opacity: 1;
-  transition: opacity 220ms var(--ease-out-expo);
+  translate: 0 0;
+  transition:
+    opacity 240ms var(--ease-out-expo),
+    translate 280ms var(--ease-out-expo);
 }
 
 @starting-style {
   .rm-tabpanel:not([hidden]) .rm-tabpanel-inner {
     opacity: 0;
+    translate: calc(var(--tab-dir, 1) * 14px) 0;
+  }
+}
+
+.rm-cap-art {
+  transform: translate3d(var(--art-shift, 0px), 0, 0) scale(1.04);
+  transition: transform 520ms var(--ease-out-expo);
+}
+
+/* Dark orchestration card pointer spotlight & chips */
+.rm-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.rm-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(37, 82, 245, 0.2), transparent 72%);
+  transition: opacity 200ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rm-spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.rm-engine-chip {
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    translate 180ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rm-engine-chip:hover {
+    translate: 0 -1px;
+    background-color: rgba(255, 255, 255, 0.14);
   }
 }
 
@@ -169,11 +477,18 @@
     background-color 180ms var(--ease-out-expo),
     border-color 180ms var(--ease-out-expo),
     color 180ms var(--ease-out-expo),
-    transform 180ms var(--ease-out-expo);
+    translate 180ms var(--ease-out-expo),
+    scale 90ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rm-pill-btn:hover {
+    translate: 0 -1px;
+  }
 }
 
 .rm-pill-btn:active {
-  transform: translateY(1px);
+  scale: 0.97;
 }
 
 /* Mobile 390px overflow & grid item safety */
@@ -182,17 +497,72 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rm-hero-line,
+  .rm-hero-fade,
+  .rm-hero-art,
+  .rm-hero-card,
+  .rm-live-dot,
+  .rm-parallax-img,
+  .rm-scroll-progress {
+    animation: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transform: none;
+  }
+
+  .rm-scroll-progress {
+    display: none;
+  }
+
+  .rm-motion [data-reveal],
+  .rm-motion [data-reveal="in"] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .rm-tab-indicator {
+    transition: none;
+  }
+
+  .rm-cap-art {
+    transform: none;
+    transition: none;
+  }
+
+  .rm-spotlight-card::before {
+    display: none;
+  }
+
   .rm-pill-btn,
+  .rm-pill-btn:hover,
+  .rm-pill-btn:active,
   .rm-tab,
-  .rm-tabpanel-inner {
-    transition: opacity 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+  .rm-tabpanel-inner,
+  .rm-engine-chip,
+  .rm-engine-chip:hover,
+  .rm-nav-link::after,
+  .rm-step-card::before {
+    transition:
+      opacity 140ms ease-out,
+      color 140ms ease-out,
+      background-color 140ms ease-out,
+      border-color 140ms ease-out;
     translate: none;
     transform: none;
     scale: none;
   }
 
-  .rm-pill-btn:active {
-    transform: none;
-    scale: none;
+  .rm-nav-link::after,
+  .rm-step-card::before {
+    clip-path: none;
+  }
+
+  @starting-style {
+    .rm-tabpanel:not([hidden]) .rm-tabpanel-inner {
+      opacity: 0;
+      translate: none;
+    }
   }
 }

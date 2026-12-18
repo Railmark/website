@@ -26,6 +26,11 @@ const alternateLang = lang === 'zh' ? 'en' : 'zh-CN';
     <link rel="icon" type="image/jpeg" href="/logo.jpg" />
     <link rel="alternate" hreflang={alternateLang} href={alternateUrl} />
     <title>{title}</title>
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('rm-motion');
+      }
+    </script>
   </head>
   <body class="min-h-screen bg-base-100 text-base-content antialiased selection:bg-[#2552F5]/15 selection:text-[#111622]">
     <slot />

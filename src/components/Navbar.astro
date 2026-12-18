@@ -8,7 +8,7 @@ interface Props {
 const { nav } = Astro.props;
 ---
 
-<header class="sticky top-0 z-40 border-b border-[#111622]/[0.06] bg-[#F4F5F7]/85 backdrop-blur-md">
+<header data-navbar class="rm-navbar sticky top-0 z-40 border-b border-[#111622]/[0.06] bg-[#F4F5F7]/85 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
     <a href="#" class="flex items-center gap-2.5 text-[#111622] transition-opacity hover:opacity-80">
       <img
@@ -22,9 +22,9 @@ const { nav } = Astro.props;
     </a>
 
     <nav aria-label="Primary" class="hidden items-center gap-7 text-sm text-[#111622]/70 md:flex">
-      <a href="#workflow" class="transition-colors hover:text-[#111622]">{nav.workflow}</a>
-      <a href="#capabilities" class="transition-colors hover:text-[#111622]">{nav.capabilities}</a>
-      <a href="#orchestration" class="transition-colors hover:text-[#111622]">{nav.orchestration}</a>
+      <a href="#workflow" data-nav-section="workflow" class="rm-nav-link transition-colors hover:text-[#111622]">{nav.workflow}</a>
+      <a href="#capabilities" data-nav-section="capabilities" class="rm-nav-link transition-colors hover:text-[#111622]">{nav.capabilities}</a>
+      <a href="#orchestration" data-nav-section="orchestration" class="rm-nav-link transition-colors hover:text-[#111622]">{nav.orchestration}</a>
     </nav>
 
     <div class="flex items-center gap-2.5">
@@ -44,4 +44,5 @@ const { nav } = Astro.props;
       </a>
     </div>
   </div>
+  <div class="rm-scroll-progress" data-scroll-progress aria-hidden="true"></div>
 </header>
