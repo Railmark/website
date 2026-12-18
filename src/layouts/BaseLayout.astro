@@ -1,27 +1,33 @@
 ---
 import '../styles/global.css';
+import type { Locale } from '../data/content';
 
 interface Props {
-  title?: string;
-  description?: string;
+  lang: Locale;
+  title: string;
+  description: string;
+  alternateUrl: string;
 }
 
-const {
-  title = 'Railmark — Requirement-driven release, approval & Git workbench',
-  description = 'Local-first release, approval & Git workbench for teams collaborating with AI coding agents.',
-} = Astro.props;
+const { lang, title, description, alternateUrl } = Astro.props;
+const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+const alternateLang = lang === 'zh' ? 'en' : 'zh-CN';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang} data-theme="railmark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="alternate" hreflang={alternateLang} href={alternateUrl} />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-base-100 text-base-content antialiased">
+  <body class="min-h-screen bg-base-100 text-base-content antialiased selection:bg-[#2552F5]/15 selection:text-[#111622]">
     <slot />
   </body>
 </html>

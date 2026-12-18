@@ -1,0 +1,86 @@
+---
+import type { SiteContent } from '../data/content';
+
+interface Props {
+  capabilities: SiteContent['capabilities'];
+}
+
+const { capabilities } = Astro.props;
+---
+
+<section id="capabilities" class="bg-white py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="rm-grid-safe grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div data-reveal class="min-w-0 lg:col-span-6">
+        <div
+          class="rm-tablist"
+          role="tablist"
+          aria-label={capabilities.tablistLabel}
+        >
+          {capabilities.tabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+              data-tab-target={`panel-${tab.id}`}
+              class="rm-tab"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="min-w-0">
+          {capabilities.tabs.map((tab, index) => (
+            <div
+              id={`panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${tab.id}`}
+              tabindex={index === 0 ? 0 : undefined}
+              hidden={index === 0 ? undefined : 'until-found'}
+              class="rm-tabpanel"
+            >
+              <div class="rm-tabpanel-inner">
+                <h2 class="font-editorial text-2xl leading-tight font-semibold tracking-tight text-[#111622] sm:text-3xl">
+                  {tab.heading}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-[#111622]/72 sm:text-base">
+                  {tab.summary}
+                </p>
+
+                <div class="rm-grid-safe mt-8 grid gap-x-6 gap-y-6 border-t border-[#111622]/10 pt-6 sm:grid-cols-2">
+                  {tab.points.map((point) => (
+                    <div class="min-w-0">
+                      <div class="font-mono text-[11px] font-medium tracking-wider text-[#2552F5]">
+                        {point.label}
+                      </div>
+                      <h3 class="mt-1.5 text-sm font-semibold text-[#111622]">{point.title}</h3>
+                      <p class="mt-1 text-xs leading-relaxed text-[#111622]/68 sm:text-sm">
+                        {point.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div data-reveal class="min-w-0 lg:col-span-6">
+        <div class="overflow-hidden rounded-2xl bg-[#F4F5F7]">
+          <img
+            src="/images/macro-layers.webp"
+            alt={capabilities.artworkAlt}
+            width="1152"
+            height="864"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

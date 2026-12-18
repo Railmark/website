@@ -1,2 +1,198 @@
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
 @import "tailwindcss";
-@plugin "daisyui";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "railmark";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f5f7;
+  --color-base-300: #e5e9f0;
+  --color-base-content: #111622;
+  --color-primary: #2552f5;
+  --color-primary-content: #ffffff;
+  --color-secondary: #1e3a8a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #2552f5;
+  --color-accent-content: #ffffff;
+  --color-neutral: #111622;
+  --color-neutral-content: #f4f5f7;
+  --color-info: #2552f5;
+  --color-info-content: #ffffff;
+  --color-success: #2552f5;
+  --color-success-content: #ffffff;
+  --color-warning: #2552f5;
+  --color-warning-content: #ffffff;
+  --color-error: #111622;
+  --color-error-content: #ffffff;
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 1rem;
+  --border: 1px;
+}
+
+@theme {
+  --font-serif: "Playfair Display Variable", "Playfair Display", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --rm-paper: #f4f5f7;
+  --rm-surface: #ffffff;
+  --rm-ink: #111622;
+  --rm-cobalt: #2552f5;
+  --rm-hairline: rgba(17, 22, 34, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rm-surface);
+    color: var(--rm-ink);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Precision hairline tabs following Modern Web Guidance */
+.rm-tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--rm-hairline);
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+}
+
+.rm-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.rm-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding-block: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(17, 22, 34, 0.62);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms var(--ease-out-expo);
+}
+
+.rm-tab:hover {
+  color: var(--rm-ink);
+}
+
+.rm-tab:focus-visible {
+  outline: 2px solid var(--rm-cobalt);
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+.rm-tab[aria-selected="true"] {
+  color: var(--rm-cobalt);
+}
+
+.rm-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  border-block-end: 2px solid var(--rm-cobalt);
+}
+
+/* Zero padding/margin/border on [role="tabpanel"] itself so hidden="until-found" leaves zero empty strip */
+.rm-tabpanel {
+  display: block;
+}
+
+.rm-tabpanel[hidden="until-found"],
+.rm-tabpanel[hidden] {
+  display: block;
+  content-visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+.rm-tabpanel-inner {
+  padding-top: 2rem;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+@starting-style {
+  .rm-tabpanel:not([hidden]) .rm-tabpanel-inner {
+    opacity: 0;
+  }
+}
+
+/* Feather desktop H3 hero artwork edges seamlessly into #F4F5F7 */
+@media (min-width: 1024px) {
+  .rm-hero-blend {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, black 22%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, black 22%, black 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* Full-pill button subtle interaction without layout jump */
+.rm-pill-btn {
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-out-expo);
+}
+
+.rm-pill-btn:active {
+  transform: translateY(1px);
+}
+
+/* Mobile 390px overflow & grid item safety */
+.rm-grid-safe > * {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-pill-btn,
+  .rm-tab,
+  .rm-tabpanel-inner {
+    transition: opacity 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out;
+    translate: none;
+    transform: none;
+    scale: none;
+  }
+
+  .rm-pill-btn:active {
+    transform: none;
+    scale: none;
+  }
+}

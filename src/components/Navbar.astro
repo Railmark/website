@@ -1,0 +1,47 @@
+---
+import type { SiteContent } from '../data/content';
+
+interface Props {
+  nav: SiteContent['nav'];
+}
+
+const { nav } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 border-b border-[#111622]/[0.06] bg-[#F4F5F7]/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <a href="#" class="flex items-center gap-2.5 text-[#111622] transition-opacity hover:opacity-80">
+      <img
+        src="/logo.jpg"
+        alt="Railmark"
+        width="28"
+        height="28"
+        class="h-7 w-7 rounded-lg object-cover"
+      />
+      <span class="text-[15px] font-semibold tracking-tight">Railmark</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 text-sm text-[#111622]/70 md:flex">
+      <a href="#workflow" class="transition-colors hover:text-[#111622]">{nav.workflow}</a>
+      <a href="#capabilities" class="transition-colors hover:text-[#111622]">{nav.capabilities}</a>
+      <a href="#orchestration" class="transition-colors hover:text-[#111622]">{nav.orchestration}</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={nav.switchHref}
+        class="rm-pill-btn btn btn-ghost btn-sm h-8 min-h-8 rounded-full border border-[#111622]/12 px-3.5 text-xs font-medium text-[#111622]/80 hover:border-[#111622]/25 hover:bg-white"
+      >
+        {nav.switchLabel}
+      </a>
+      <a
+        href="https://github.com/Railmark/Railmark"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rm-pill-btn btn btn-primary btn-sm h-8 min-h-8 rounded-full border-0 bg-[#2552F5] px-4 text-xs font-medium text-white hover:bg-[#1E44D6]"
+      >
+        {nav.githubCta}
+      </a>
+    </div>
+  </div>
+</header>
